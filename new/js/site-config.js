@@ -15,6 +15,25 @@ window.SITE_CONFIG = {
   youtube:   'https://www.youtube.com/@systemlevelsolutions-sls7448',
   x:         'https://x.com/S_L_S',
 
+  /* Slider timing, in milliseconds (1000 = 1 second). Smaller number = faster. */
+  heroDelay:  4500,   /* home banner: time each slide stays before changing */
+  heroSpeed:  700,    /* home banner: length of the fade between slides */
+  cardsDelay: 3000,   /* programs + testimonials carousels: time between moves */
+  cardsSpeed: 500,    /* programs + testimonials carousels: length of the slide */
+
   /* Brochure PDF used by the "Download Brochure" buttons, e.g. 'files/brochure.pdf' */
-  brochure:  ''
+  brochure:  '',
+  /* Optional per-domain brochures (falls back to 'brochure' above when empty), e.g. psychology: 'files/brochure-psychology.pdf' */
+  brochures: {
+    'aerospace-aviation': '',
+    'biotech-life-sciences': '',
+    'electronics-product-design': '',
+    'fashion-design': '',
+    'finance-economics': '',
+    'governance-policy': '',
+    'marketing-communications': '',
+    'product-design': '',
+    'psychology': '',
+    'pure-sciences-mathematics': ''
+  }
 };

@@ -186,9 +186,10 @@
     });
   });
 
-  if (cfg.brochure) {
-    document.querySelectorAll('a[data-brochure]').forEach(function (a) { a.href = cfg.brochure; });
-  }
+  document.querySelectorAll('a[data-brochure]').forEach(function (a) {
+    var f = (cfg.brochures && cfg.brochures[a.getAttribute('data-brochure')]) || cfg.brochure;
+    if (f) a.href = f;
+  });
 
   if (cfg.whatsappNumber) {
     var wa = document.createElement('a');

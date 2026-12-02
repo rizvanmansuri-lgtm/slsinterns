@@ -15,14 +15,14 @@
         {{from_email}}      Email         (set this as "Reply-To" in the template)
         {{subject}}         Subject
         {{message}}         Requirement
-        {{travel_support}}  Travel & Accommodation Support (Yes / No)
+        {{i_am_a}}  I am a (Student / Parent / School / Counselor / University / Business Partner)
         {{program}}         Which page the enquiry came from
         {{page_url}}        Full URL of that page
    ===================================================================== */
 window.EMAILJS_CONFIG = {
-  publicKey:  'YOUR_PUBLIC_KEY',
-  serviceId:  'YOUR_SERVICE_ID',
-  templateId: 'YOUR_TEMPLATE_ID',
+  publicKey:  'KMz0CeGkUnJobJMhK',
+  serviceId:  'service_6yh7xh6',
+  templateId: 'template_tdcdtb8',
 
   /* Messages shown under the Submit button */
   messages: {

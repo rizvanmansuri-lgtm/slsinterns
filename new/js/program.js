@@ -1,4 +1,4 @@
-/* Program pages: accordion, mentor slider, partner slider */
+/* Accordion (program pages + home FAQ). Sliders live in js/sliders.js (Swiper). */
 (function () {
   'use strict';
 
@@ -16,20 +16,5 @@
         head.setAttribute('aria-expanded', 'true');
       }
     });
-  });
-
-  // ---- Simple slider (slides = .slide, buttons = [data-dir]) ----
-  document.querySelectorAll('[data-slider]').forEach(function (box) {
-    var slides = box.querySelectorAll('.slide');
-    var i = 0;
-    function go(n) {
-      if (!slides.length) return;
-      i = (n + slides.length) % slides.length;
-      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
-    }
-    box.querySelectorAll('[data-dir]').forEach(function (b) {
-      b.addEventListener('click', function () { go(i + parseInt(b.getAttribute('data-dir'), 10)); });
-    });
-    go(0);
   });
 })();
