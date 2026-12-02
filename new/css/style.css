@@ -849,3 +849,8 @@ img{height:auto}
 .proc2__steps{padding-top:0}
 @media (max-width:1100px){.proc2__steps{grid-template-columns:repeat(2,1fr)}.proc2__steps::before{display:none}.proc2__step:last-child{grid-column:1/-1}}
 @media (max-width:700px){.proc2__steps{grid-template-columns:1fr}.proc2__head h2{font-size:2rem}.proc2__bar{height:2rem}.proc2__seg{font-size:.75rem}}
+
+/* slider dots: breathing room so they never touch the section edge */
+.pcar .pcar__dots.swiper-pagination{margin-top:1.6rem}
+.pcar{padding-bottom:4.5rem}
+.testi{padding-bottom:5rem}

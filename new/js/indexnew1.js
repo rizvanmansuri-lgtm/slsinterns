@@ -31,8 +31,10 @@
   }
 
   function range() { return Math.max(1, track.offsetHeight - stage.offsetHeight); }
+  var mq = window.matchMedia('(max-width:800px)');
   function update() {
     ticking = false;
+    if (mq.matches) return;
     var r = track.getBoundingClientRect();
     var p = Math.min(1, Math.max(0, -(r.top - stage.offsetTop + 0) / range()));
     p = Math.min(1, Math.max(0, (-r.top) / range()));
@@ -46,9 +48,25 @@
   chips.forEach(function (c, i) {
     c.setAttribute('role', 'tab');
     c.addEventListener('click', function () {
+      if (mq.matches) { setActive(i); return; }
       var top = track.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({ top: top + (i + 0.5) / n * range(), behavior: 'smooth' });
     });
   });
-  update();
+  // Mobile: no scroll-jacking; prev/next buttons under the card
+  var nav = document.createElement('div'); nav.className = 'o1__nav';
+  nav.innerHTML = '<button type="button" data-d="-1">← Prev</button><span></span><button type="button" data-d="1">Next →</button>';
+  sec.querySelector('.o1__panels').appendChild(nav);
+  var bp = nav.querySelector('[data-d="-1"]'), bn = nav.querySelector('[data-d="1"]'), lab = nav.querySelector('span');
+  function sync() { lab.textContent = (cur + 1) + ' / ' + n; bp.disabled = cur <= 0; bn.disabled = cur >= n - 1; }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setActive(Math.max(0, Math.min(n - 1, cur + (+b.getAttribute('data-d'))))); sync();
+    var top = sec.querySelector('.o1__chips').getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  });
+  chips.forEach(function (c) { c.addEventListener('click', function () { setTimeout(sync, 0); }); });
+  function onMq() { if (mq.matches) { if (cur < 0) setActive(0); sync(); } else { cur = -1; update(); } }
+  (mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq));
+  update(); if (mq.matches) { setActive(0); sync(); }
 })();
