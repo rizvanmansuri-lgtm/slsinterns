@@ -854,3 +854,49 @@ img{height:auto}
 .pcar .pcar__dots.swiper-pagination{margin-top:1.6rem}
 .pcar{padding-bottom:4.5rem}
 .testi{padding-bottom:5rem}
+
+/* ===== Dec-2 responsive polish ===== */
+.proc2__cap{text-align:center;max-width:36rem;margin:0 auto 1rem;font-size:.95rem;color:var(--color-text-muted)}
+.proc2__seg b{display:flex;gap:.15rem;align-items:baseline;font-weight:500}.proc2__seg u{text-decoration:none}
+.proc2__days{display:inline-block;margin:0 0 .7rem;padding:.25rem .75rem;border-radius:2rem;font-family:var(--font-heading);font-size:.8rem;font-weight:500;color:#fff;background:var(--c)}
+.proc2__step h3{margin-top:.2rem}
+@media (max-width:700px){.proc2__seg u{display:none}.proc2__seg{font-size:.9rem}.proc2__bar{height:2.2rem}.proc2__cap{font-size:.9rem}}
+@media (max-width:700px){
+  .wbanner{padding:2rem 0}
+  .wbanner__inner{align-items:stretch;text-align:center}
+  .wbanner p{margin-inline:auto}
+  .wbanner .btn{width:100%;text-align:center;white-space:normal}
+}
+.pconnect__box h2{margin-bottom:.8rem}
+.pconnect__box .btn{white-space:normal;text-align:center}
+@media (max-width:560px){.pconnect{padding:3rem 0 3.5rem}.pconnect__box{padding:2rem 1.3rem}.pconnect__box .btn{width:100%}}
+
+/* courses cards: equal height, scrollable descriptions */
+.ccard{height:21rem;align-items:stretch}
+.ccard__img{height:100%;aspect-ratio:auto;min-height:0;align-self:stretch}
+.ccard__body{display:flex;flex-direction:column;min-height:0;padding:.4rem .4rem .4rem 0}
+.ccard h2{font-size:1.45rem;margin-bottom:.7rem;flex:none}
+.ccard p{display:block;-webkit-line-clamp:unset;overflow-y:auto;flex:1;min-height:0;padding-right:.5rem;margin-bottom:.9rem;scrollbar-width:thin;scrollbar-color:#b9a6e6 transparent}
+.ccard p::-webkit-scrollbar{width:6px}.ccard p::-webkit-scrollbar-thumb{background:#b9a6e6;border-radius:6px}
+.ccard .btn{flex:none;align-self:flex-start}
+@media (max-width:1280px){.ccard{height:23rem}}
+@media (max-width:700px){.ccard{grid-template-columns:1fr;height:auto}.ccard__img{height:12rem}.ccard__body{padding:.2rem .4rem .5rem}.ccard p{flex:none;max-height:10rem}}
+
+/* partner profile: stack on tablet/mobile (overrides the desktop 2-col rule above) */
+@media (max-width:900px){
+  .partnercard{grid-template-columns:minmax(0,1fr);min-height:0}
+  .partnercard__logo{padding:1.4rem}
+  .partnercard__logo .logobox{max-width:15rem;margin-inline:auto}
+  .partnercard__body{padding:1.5rem 1.3rem 1.2rem}
+  .partnercard__text{max-height:15rem}
+  .partnercard__text h3{font-size:1.4rem}
+  .partnercard__text p{font-size:1rem}
+}
+.wbanner .btn{height:auto;min-height:3.2rem;padding-block:.8rem;line-height:1.3}
+@media (max-width:700px){.wbanner .btn{font-size:1rem;padding-inline:.8rem}}
+
+/* Our Process: desktop/tablet keeps the original look; clarity additions are mobile-only */
+@media (min-width:701px){
+  .proc2__cap,.proc2__days,.proc2__seg i{display:none}
+}
+@media (max-width:700px){.proc2__step h3 .pct{display:none}}

@@ -69,3 +69,4 @@
 .o1__chips{padding-top:1.2rem}
 .o1__chip{align-self:flex-start}
 .o1__chip.is-active .o1__cl{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+@media (max-width:800px){.o1__panels{user-select:none;-webkit-user-select:none}.o1__panel img{-webkit-user-drag:none;pointer-events:none}.o1__chips{cursor:grab}}

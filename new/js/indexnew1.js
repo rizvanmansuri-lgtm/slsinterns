@@ -66,6 +66,19 @@
     window.scrollTo({ top: top, behavior: 'smooth' });
   });
   chips.forEach(function (c) { c.addEventListener('click', function () { setTimeout(sync, 0); }); });
+  // swipe left/right on the card (touch or mouse drag) to change domain on mobile
+  var pn = sec.querySelector('.o1__panels'), sx = 0, sy = 0, down = false;
+  pn.style.touchAction = 'pan-y';
+  pn.addEventListener('pointerdown', function (e) { if (!mq.matches || e.target.closest('a,button')) return; down = true; sx = e.clientX; sy = e.clientY; });
+  function end(e) {
+    if (!down) return; down = false;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      setActive(Math.max(0, Math.min(n - 1, cur + (dx < 0 ? 1 : -1)))); sync();
+      var ch = chips[cur]; if (ch && ch.scrollIntoView) ch.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
+  }
+  pn.addEventListener('pointerup', end); pn.addEventListener('pointercancel', function () { down = false; });
   function onMq() { if (mq.matches) { if (cur < 0) setActive(0); sync(); } else { cur = -1; update(); } }
   (mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq));
   update(); if (mq.matches) { setActive(0); sync(); }
