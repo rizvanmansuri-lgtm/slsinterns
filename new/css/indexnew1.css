@@ -4,12 +4,12 @@
 .o1__kicker{display:inline-block;font-family:var(--font-heading);font-weight:500;font-size:1rem;background:#fff;border:2px dashed var(--color-accent);color:var(--color-accent-dark);border-radius:2rem;padding:.35rem 1.1rem;margin-bottom:.9rem}
 .o1__head h2{width:fit-content;margin:0 auto .8rem;font-size:3rem}
 .o1__head p{font-family:var(--font-body);font-size:1.15rem;line-height:1.6}
-.o1__track{height:calc(var(--n) * 62vh + 100vh)}
-.o1__stage{position:sticky;top:4.2rem;height:calc(100vh - 4.6rem);min-height:32rem;max-height:46rem;display:flex;flex-direction:column;gap:1.2rem}
+.o1__track{height:calc(var(--n) * 34rem + 52rem)}
+.o1__stage{position:sticky;top:max(4.2rem,calc((100vh - 48rem) / 2));height:48rem;min-height:48rem;max-height:none;display:flex;flex-direction:column;gap:1.2rem}
 .o1__chips{display:flex;gap:.6rem;overflow-x:auto;padding:.4rem .2rem .8rem;scrollbar-width:none;justify-content:center;flex-wrap:nowrap}
 .o1__chips::-webkit-scrollbar{display:none}
 .o1__chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;width:6.2rem;min-height:6rem;justify-content:flex-start;padding:.6rem .35rem .5rem;border:3px solid transparent;border-radius:1.2rem;background:#fff;box-shadow:0 .2rem .8rem rgba(0,0,0,.1);cursor:pointer;transition:transform .25s,background .25s,border-color .25s,box-shadow .25s}
-.o1__chip:hover{transform:translateY(-3px)}
+.o1__chip:hover{box-shadow:0 0 0 2px var(--c1),0 .4rem 1rem rgba(0,0,0,.15)}
 .o1__emo{font-size:1.9rem;line-height:1;transition:transform .3s}
 .o1__cl{font-family:var(--font-heading);font-size:.62rem;line-height:1.15;text-align:center;color:var(--color-text);height:auto;min-height:2.4em;overflow:visible;display:block;-webkit-box-orient:vertical}
 .o1__chip.is-active{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:#fff;transform:translateY(-3px) scale(1.03);box-shadow:0 .5rem 1.4rem rgba(0,0,0,.25)}
@@ -70,3 +70,8 @@
 .o1__chip{align-self:flex-start}
 .o1__chip.is-active .o1__cl{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 @media (max-width:800px){.o1__panels{user-select:none;-webkit-user-select:none}.o1__panel img{-webkit-user-drag:none;pointer-events:none}.o1__chips{cursor:grab}}
+
+/* chips: invisible hit-area under the lift so hovering the bottom border can't flicker */
+.o1__chip{position:relative}
+.o1__chip::after{content:"";position:absolute;left:0;right:0;top:100%;height:.6rem}
+.o1__chip,.o1__chip.is-active{transition:transform .25s,box-shadow .25s,background .25s}
