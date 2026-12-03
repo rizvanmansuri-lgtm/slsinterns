@@ -73,5 +73,4 @@
 
 /* chips: invisible hit-area under the lift so hovering the bottom border can't flicker */
 .o1__chip{position:relative}
-.o1__chip::after{content:"";position:absolute;left:0;right:0;top:100%;height:.6rem}
 .o1__chip,.o1__chip.is-active{transition:transform .25s,box-shadow .25s,background .25s}

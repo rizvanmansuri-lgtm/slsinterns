@@ -21,5 +21,4 @@
 
 /* no hover flicker at the bottom border: card keeps an invisible hit-area where it lifts away from */
 .o2__card{position:relative;overflow:visible}
-.o2__card::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
 .o2__img{overflow:hidden;border-radius:1.3rem 1.3rem 0 0}
