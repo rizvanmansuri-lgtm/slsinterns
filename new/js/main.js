@@ -105,16 +105,25 @@
     burger.setAttribute('aria-expanded', open);
   });
 
-  // Mobile dropdowns: first tap opens the submenu
-  document.querySelectorAll('.has-sub > a').forEach(function (a) {
+  // Mobile dropdowns: tapping a parent item toggles its submenu (never navigates).
+  // The parent's own page stays reachable through an extra first link inside the submenu.
+  var mqMenu = window.matchMedia('(max-width:1100px)');
+  document.querySelectorAll('.has-sub').forEach(function (li) {
+    var a = li.children[0], sub = li.querySelector('.sub');
+    if (!a || !sub) return;
+    var label = a.textContent.trim();
+    var own = document.createElement('li');
+    own.className = 'sub__own';
+    own.innerHTML = '<a href="' + a.getAttribute('href') + '">' + label + ' overview</a>';
+    sub.insertBefore(own, sub.firstChild);
+    a.setAttribute('aria-haspopup', 'true');
     a.addEventListener('click', function (e) {
-      if (window.innerWidth <= 860) {
-        var li = a.parentElement;
-        if (!li.classList.contains('open')) {
-          e.preventDefault();
-          li.classList.add('open');
-        }
-      }
+      if (!mqMenu.matches) return;
+      e.preventDefault();
+      var willOpen = !li.classList.contains('open');
+      document.querySelectorAll('.has-sub.open').forEach(function (o) { o.classList.remove('open'); });
+      li.classList.toggle('open', willOpen);
+      a.setAttribute('aria-expanded', willOpen);
     });
   });
 

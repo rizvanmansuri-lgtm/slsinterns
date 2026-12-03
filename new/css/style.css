@@ -922,3 +922,13 @@ img{height:auto}
 .paper:hover,.ccard:hover,.rprel__card:hover,.pcar__card:hover,.scard:hover,.proc2__step:hover,.stair:hover,.oprog__card:hover,.o2__card:hover,.o2__card:focus-visible{transform:scale(1.04);box-shadow:0 1rem 2.2rem rgba(91,66,159,.25)}
 .o1__chip:hover{transform:scale(1.07)}
 .o1__chip.is-active{transform:scale(1.07)}
+
+.sub__own{display:none}
+@media (max-width:1100px){
+  .sub__own{display:block}
+  .has-sub>a{display:flex;justify-content:space-between;align-items:center}
+  .has-sub>a .chev{transition:transform .25s}
+  .has-sub.open>a .chev{transform:rotate(225deg) translateY(2px)}
+  .has-sub:hover>.sub,.has-sub:focus-within>.sub{display:none}
+  .has-sub.open>.sub{display:block}
+}
